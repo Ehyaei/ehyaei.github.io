@@ -91,8 +91,8 @@ a:focus-visible {
 .mark {
   display: block;
   flex: none;
-  width: 2rem;
-  height: 2rem;
+  width: 2.4rem;
+  height: 2.4rem;
 }
 
 nav {
@@ -188,8 +188,8 @@ h1 {
   display: block;
   width: auto;
   height: auto;
-  max-width: clamp(6.6rem, 15vw, 9.5rem);
-  max-height: 2.45rem;
+  max-width: clamp(7.15rem, 17.5vw, 11rem);
+  max-height: 2.85rem;
 }
 
 .text-link {
