@@ -12,7 +12,7 @@
   --ink: #272a23;
   --muted: #565a50;
   --accent: #874936;
-  --line: #ccc8b8;
+  --line: #cbc6b6;
   --heading: "Cormorant Garamond", Georgia, serif;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
 }
@@ -121,8 +121,8 @@ nav a[aria-current="page"] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(13rem, 31%);
   align-items: center;
-  gap: clamp(2.5rem, 6vw, 7rem);
-  padding-block: clamp(2.75rem, 5.2vw, 5.25rem);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.5rem, 4.1vw, 4.25rem);
 }
 
 .affiliation {
@@ -198,25 +198,27 @@ h1 {
 }
 
 .hero-art {
-  width: fit-content;
+  width: clamp(10rem, 16.5vw, 13.25rem);
   max-width: 100%;
   justify-self: center;
-  text-align: center;
 }
 
 .hero-art img {
   display: block;
-  margin-inline: auto;
-  width: clamp(10rem, 18vw, 15rem);
-  max-width: 100%;
+  width: 100%;
   height: auto;
   border: 1px solid var(--line);
 }
 
 .hero-art figcaption {
-  margin-top: 0.65rem;
+  margin-top: 0.7rem;
   color: var(--muted);
   font-size: 0.8rem;
+}
+
+.hero-art figcaption span {
+  display: block;
+  margin-top: 0.15rem;
 }
 
 .page-heading {
@@ -245,6 +247,7 @@ h1 {
 h2 {
   font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 h3 {
@@ -278,36 +281,26 @@ h3 {
   margin-top: 1.1rem;
 }
 
-.featured-papers article p {
-  margin-top: 0.4rem;
+.featured-papers h3, .archive-section h3 {
+  font: 600 clamp(1.05rem, 1.75vw, 1.35rem)/1.4 system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+.featured-papers h3 a, .archive-section h3 a {
+  text-decoration-color: var(--accent);
+}
+
+.featured-papers article > p:not(.publication-venue) {
+  margin-top: 0.45rem;
   font-size: 0.95rem;
 }
 
-.featured-papers p.publication-venue {
-  margin-top: 0.25rem;
+.featured-papers p.publication-venue, .archive-section p.entry-detail {
+  margin: 0 0 0.4rem;
   color: var(--accent);
   font-size: 0.875rem;
-}
-
-.directions-section {
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-}
-
-.directions-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 3rem);
-}
-
-.directions-list article {
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
-
-.directions-list p {
-  margin-top: 0.5rem;
-  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .research-list article + article {
@@ -329,8 +322,19 @@ p.note {
   font-size: 0.9rem;
 }
 
-.publication-note {
-  margin-bottom: 1.3rem;
+.publication-tools {
+  max-width: 51rem;
+}
+
+.archive-source {
+  border-top: 1px solid var(--line);
+  padding-block: 1.3rem 2rem;
+}
+
+.archive-section h2 {
+  font-size: clamp(2rem, 3.25vw, 2.9rem);
+  max-width: 13ch;
+  text-wrap: balance;
 }
 
 .publication-filters {
@@ -408,13 +412,14 @@ p.note {
     flex-direction: column;
     gap: 0.7rem;
   }
-
-  .directions-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 42rem) {
+  .site-header {
+    gap: 0.25rem;
+    padding-block: 0.75rem;
+  }
+
   .site-footer {
     align-items: flex-start;
     flex-direction: column;
@@ -426,6 +431,23 @@ p.note {
 
   .hero h1 {
     font-size: clamp(2.75rem, 11vw, 4.5rem);
+  }
+
+  .hero {
+    gap: 1.15rem;
+    padding-block: 1.85rem;
+  }
+
+  .hero-art {
+    display: grid;
+    grid-template-columns: clamp(4.5rem, 22vw, 6.25rem) minmax(0, 1fr);
+    align-items: end;
+    gap: 0.85rem;
+    width: 100%;
+  }
+
+  .hero-art figcaption {
+    margin: 0 0 0.25rem;
   }
 
   .publication-filters {
