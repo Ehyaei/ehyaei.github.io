@@ -30,6 +30,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font: 1rem/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere;
 }
 
 p, figure, h1, h2, h3 {
@@ -104,6 +105,8 @@ nav {
 }
 
 nav a {
+  display: inline-flex;
+  align-items: center;
   padding-block: 0.2rem;
   text-decoration: none;
 }
@@ -129,7 +132,7 @@ nav a[aria-current="page"] {
   color: var(--accent);
   font-size: 0.85rem;
   font-weight: 620;
-  letter-spacing: 0.075em;
+  letter-spacing: 0.065em;
 }
 
 h1, h2, h3 {
@@ -148,6 +151,20 @@ h1 {
   margin-block: 1.6rem 1.4rem;
   color: var(--muted);
   font-size: clamp(1.05rem, 1.55vw, 1.25rem);
+}
+
+.hero h1 {
+  max-width: 10ch;
+  text-wrap: balance;
+}
+
+.group-lead {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.group-lead a {
+  color: var(--ink);
 }
 
 .text-link {
@@ -234,6 +251,38 @@ h3 {
 
 .research-list p + article {
   margin-top: 1.1rem;
+}
+
+.featured-papers article p {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.featured-papers p.publication-venue {
+  margin-top: 0.25rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
+.directions-section {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.directions-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+
+.directions-list article {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.directions-list p {
+  margin-top: 0.5rem;
+  color: var(--muted);
 }
 
 .research-list article + article {
@@ -335,8 +384,8 @@ p.note {
     gap: 0.7rem;
   }
 
-  .desktop-break {
-    display: none;
+  .directions-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -356,5 +405,22 @@ p.note {
 
   .publication-filters {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (pointer: coarse), (max-width: 42rem) {
+  .wordmark, nav a {
+    min-height: 2.75rem;
+  }
+
+  nav {
+    row-gap: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .publication-filters select {
+    appearance: auto;
+    background-image: none;
   }
 }
