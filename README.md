@@ -22,7 +22,8 @@ The public roster and affiliations were checked against [ELLIS Institute Tübing
 
 ## Credits
 
-- Bokushō Shūshō, *Splashed-Ink Landscape*, early 16th century. The Metropolitan Museum of Art, 2015.300.55. [Public-domain artwork](https://www.metmuseum.org/art/collection/search/53228). The image file is trimmed to the edges of the scroll.
+- Sekishō Shōan, *Three Laughers of Tiger Ravine*, mid-16th century. The Metropolitan Museum of Art, 2021.55. [Public-domain artwork](https://www.metmuseum.org/art/collection/search/843268). The image is trimmed to the edges of the scroll.
 - Cormorant Garamond is distributed under the [SIL Open Font License](assets/OFL.txt).
 - [Ryosokuin Zen Buddhist Temple](https://ryosokuin.com/en/) informed the art direction.
 - [Macke Lab](https://www.mackelab.org/) informed the site navigation.
+- The institutional logos are the original files served by [ELLIS Institute Tübingen](https://tue.ellis.eu/) and the [University of Tübingen](https://uni-tuebingen.de/en/).
