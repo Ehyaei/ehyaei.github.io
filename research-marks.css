@@ -1,0 +1,36 @@
+.topic-mark {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.topic-heading .topic-mark {
+  width: clamp(3.75rem, 6vw, 4.75rem);
+  height: auto;
+  margin-bottom: 0.6rem;
+}
+
+.topic-summary {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.7rem, 2vw, 1.25rem);
+}
+
+@media (max-width: 42rem) {
+  .topic-heading {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .topic-heading .topic-mark {
+    width: 3.5rem;
+    margin-bottom: 0;
+  }
+
+  .topic-heading h2 {
+    font-size: clamp(2.1rem, 8vw, 2.5rem);
+  }
+}
