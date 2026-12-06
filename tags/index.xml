@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tags on Random Walks in Datasets</title>
+    <link>https://ehyaei.github.io/tags/</link>
+    <description>Recent content in Tags on Random Walks in Datasets</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 05 Jan 2022 00:00:00 +0000</lastBuildDate><atom:link href="https://ehyaei.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Benchmark</title>
+      <link>https://ehyaei.github.io/tags/benchmark/</link>
+      <pubDate>Wed, 05 Jan 2022 00:00:00 +0000</pubDate>
+      
+      <guid>https://ehyaei.github.io/tags/benchmark/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Art</title>
+      <link>https://ehyaei.github.io/tags/art/</link>
+      <pubDate>Tue, 30 Nov 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ehyaei.github.io/tags/art/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>GenerativeArt</title>
+      <link>https://ehyaei.github.io/tags/generativeart/</link>
+      <pubDate>Tue, 30 Nov 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ehyaei.github.io/tags/generativeart/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>IslamicPattern</title>
+      <link>https://ehyaei.github.io/tags/islamicpattern/</link>
+      <pubDate>Tue, 30 Nov 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ehyaei.github.io/tags/islamicpattern/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Latex</title>
+      <link>https://ehyaei.github.io/tags/latex/</link>
+      <pubDate>Sat, 20 Nov 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ehyaei.github.io/tags/latex/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>RMarkdown</title>
+      <link>https://ehyaei.github.io/tags/rmarkdown/</link>
+      <pubDate>Sat, 20 Nov 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ehyaei.github.io/tags/rmarkdown/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>RTL</title>
+      <link>https://ehyaei.github.io/tags/rtl/</link>
+      <pubDate>Sat, 20 Nov 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ehyaei.github.io/tags/rtl/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Theme</title>
+      <link>https://ehyaei.github.io/tags/theme/</link>
+      <pubDate>Sat, 20 Nov 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ehyaei.github.io/tags/theme/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Dataset</title>
+      <link>https://ehyaei.github.io/tags/dataset/</link>
+      <pubDate>Tue, 12 Oct 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ehyaei.github.io/tags/dataset/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>EDA</title>
+      <link>https://ehyaei.github.io/tags/eda/</link>
+      <pubDate>Tue, 12 Oct 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ehyaei.github.io/tags/eda/</guid>
+      <description></description>
+    </item>
+    
+  </channel>
+</rss>

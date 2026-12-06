@@ -1,128 +1,702 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A research group at ELLIS Institute Tübingen, led by Rediet Abebe, studying AI, mechanism design, and equity in algorithmic decision-making.">
-  <title>AI &amp; Mechanisms (AIM)</title>
-  <link rel="icon" href="./assets/aim-favicon.png" type="image/png">
-  <link rel="stylesheet" href="./style.css?v=aim-editorial">
-  <link rel="stylesheet" href="./research-marks.css?v=topic-scale">
-  <link rel="stylesheet" href="./homepage.css?v=artwork-story">
-  <script src="./artwork-story.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header frame">
-    <a class="wordmark" href="./index.html" aria-current="page">
-      <img class="mark" src="./assets/aim-mark.png" width="38" height="38" alt="">
-      <span>AI &amp; Mechanisms (AIM)</span>
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="./research.html">Research</a>
-      <a href="./people.html">People</a>
-      <a href="./publications.html">Publications</a>
-      <a href="./code.html">Code</a>
-      <a href="./teaching.html">Teaching</a>
-      <a href="./join.html">Join</a>
-    </nav>
-  </header>
+<!DOCTYPE html>
+<html lang="en-us">
+    <head>
+	<meta name="generator" content="Hugo 0.88.1" /><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content='A way to understand our world directly.'><title>Random Walks in Datasets</title>
 
-  <main class="frame" id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="affiliation">ELLIS Institute Tübingen</p>
-        <h1 id="hero-title">AI &amp; Mechanisms</h1>
-        <p class="intro">We study how AI systems learn from people, how their decisions affect society, and what this means for equity and justice.</p>
-        <p class="group-lead">Research group led by <a href="./people.html#rediet-abebe">Rediet Abebe</a></p>
-        <ul class="affiliation-logos" aria-label="Research affiliations">
-          <li><a href="https://institute-tue.ellis.eu/aim"><img src="./assets/ellis-institute-tuebingen.webp" alt="ELLIS Institute Tübingen"></a></li>
-          <li><a href="https://uni-tuebingen.de/en/"><img src="./assets/university-of-tuebingen.svg" alt="University of Tübingen"></a></li>
-        </ul>
-      </div>
-      <div class="hero-artwork">
-        <figure class="hero-art">
-          <img src="./assets/three-laughers-of-tiger-ravine.webp" width="611" height="1200"
-            alt="Three figures laugh together beside a bridge beneath a gnarled pine tree.">
-          <figcaption>
-            <a href="https://www.metmuseum.org/art/collection/search/843268"><cite>Three Laughers of Tiger Ravine</cite></a>
-            <span>Sekishō Shōan, mid-16th century</span>
-          </figcaption>
-        </figure>
-        <details class="artwork-story">
-          <summary>Artwork story</summary>
-          <p>In the legend, the Buddhist monk Huiyuan was so absorbed in conversation with the Daoist Lu Xiujing and the poet Tao Qian that he crossed the bridge at Tiger Ravine, beyond the temple grounds he had vowed to stay within. When they realized what had happened, all three laughed. Their meeting brings together Buddhist, Daoist, and Confucian traditions.</p>
-        </details>
-      </div>
+<link rel='canonical' href='https://ehyaei.github.io/'>
+
+<link rel="stylesheet" href="/scss/style.min.css"><meta property='og:title' content='Random Walks in Datasets'>
+<meta property='og:description' content='A way to understand our world directly.'>
+<meta property='og:url' content='https://ehyaei.github.io/'>
+<meta property='og:site_name' content='Random Walks in Datasets'>
+<meta property='og:type' content='website'><meta property='og:updated_time' content=' 2022-01-05T00:00:00&#43;00:00 '/>
+<meta name="twitter:title" content="Random Walks in Datasets">
+<meta name="twitter:description" content="A way to understand our world directly."><link rel="alternate" type="application/rss&#43;xml" href="https://ehyaei.github.io/index.xml">
+    </head>
+    <body class="">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header class="site-info">
+        
+            
+            <figure class="site-avatar">
+                
+                    
+                    
+                    
+                        
+                        <img src="/img/RWLogo_hu5ba0141f26cb19efa386b8697de3956c_242030_300x0_resize_box_3.png" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+
+                
+            </figure>
+            
+        
+        <h1 class="site-name"><a href="https://ehyaei.github.io/">Random Walks in Datasets</a></h1>
+        <h2 class="site-description">A way to understand our world directly.</h2>
+    </header>
+
+    <ol class="menu" id="main-menu">
+        
+        
+        
+
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>Home</span>
+            </a>
+        </li>
+        
+        
+
+        <li >
+            <a href='/about-me/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>About Me</span>
+            </a>
+        </li>
+        
+        
+
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Archives</span>
+            </a>
+        </li>
+        
+        
+
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>Search</span>
+            </a>
+        </li>
+        
+        
+
+        <li >
+            <a href='/gallery/' >
+                
+                    <?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Generator: Adobe Illustrator 19.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+<g>
+	<g>
+		<path d="M494.933,38.4h-409.6c-9.412,0-17.067,7.654-17.067,17.067v17.067H51.2c-9.412,0-17.067,7.654-17.067,17.067v17.067
+			H17.067C7.654,106.667,0,114.321,0,123.733v332.8c0,9.412,7.654,17.067,17.067,17.067h409.6c9.412,0,17.067-7.654,17.067-17.067
+			v-17.067H460.8c9.412,0,17.067-7.654,17.067-17.067v-17.067h17.067c9.412,0,17.067-7.654,17.067-17.067v-332.8
+			C512,46.054,504.346,38.4,494.933,38.4z M17.067,123.733h409.6l0.009,190.635l-44.783-51.183c-3.251-3.721-9.6-3.721-12.851,0
+			l-54.067,61.79L167.799,194.159c-3.234-2.884-8.098-2.884-11.332,0L17.067,318.071V123.733z M426.684,431.01v25.523H17.067V340.89
+			l145.067-128.947l147.934,131.49c1.69,1.51,3.942,2.193,6.204,2.142c2.278-0.145,4.395-1.186,5.888-2.901l53.308-60.911
+			l51.209,58.53l0.008,90.573c0,0.017-0.017,0.043-0.017,0.068S426.684,430.985,426.684,431.01z M460.8,422.4h-17.067V123.733
+			c0-9.412-7.654-17.067-17.067-17.067H51.2V89.6h409.6V422.4z M494.933,388.267h-17.067V89.6c0-9.412-7.654-17.067-17.067-17.067
+			H85.333V55.467h409.6V388.267z"/>
+	</g>
+</g>
+<g>
+	<g>
+		<path d="M307.2,174.933c-18.825,0-34.133,15.309-34.133,34.133S288.375,243.2,307.2,243.2s34.133-15.309,34.133-34.133
+			S326.025,174.933,307.2,174.933z M307.2,226.133c-9.412,0-17.067-7.654-17.067-17.067c0-9.412,7.654-17.067,17.067-17.067
+			s17.067,7.654,17.067,17.067C324.267,218.479,316.612,226.133,307.2,226.133z"/>
+	</g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+<g>
+</g>
+</svg>
+
+                
+                <span>Gallery</span>
+            </a>
+        </li>
+        
+        
+
+        <li >
+            <a href='/packages/' >
+                
+                    <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   class="icon icon-tabler icon-tabler-chevron-left"
+   width="24"
+   height="24"
+   viewBox="0 0 24 24"
+   stroke-width="2"
+   stroke="currentColor"
+   fill="none"
+   stroke-linecap="round"
+   stroke-linejoin="round"
+   version="1.1"
+   id="svg6"
+   sodipodi:docname="packages.svg"
+   inkscape:version="1.0.2 (e86c870879, 2021-01-15)">
+  <metadata
+     id="metadata12">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs10" />
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="778"
+     inkscape:window-height="480"
+     id="namedview8"
+     showgrid="false"
+     inkscape:zoom="39.833333"
+     inkscape:cx="12"
+     inkscape:cy="12"
+     inkscape:window-x="0"
+     inkscape:window-y="34"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg6" />
+  <path
+     stroke="none"
+     d="M0 0h24v24H0z"
+     id="path2" />
+  <polyline
+     points="15 6 9 12 15 18"
+     id="polyline4"
+     transform="matrix(-1,0,0,1,24.000041,0)" />
+</svg>
+
+                
+                <span>Packages</span>
+            </a>
+        </li>
+        
+        
+
+        <li >
+            <a href='/categories/' target="_blank">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+                
+                <span>Categories</span>
+            </a>
+        </li>
+        
+        
+
+        <li >
+            <a href='https://github.com/Ehyaei' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+                
+                <span>Github</span>
+            </a>
+        </li>
+        
+        
+
+        <li >
+            <a href='https://twitter.com/AhmadEhyaei' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+                
+                <span>Twitter</span>
+            </a>
+        </li>
+        
+
+        
+            <li id="dark-mode-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                <span>Dark Mode</span>
+            </li>
+        
+    </ol>
+</aside>
+<main class="main full-width">
+    
+    
+    
+    
+
+    <section class="article-list">
+        
+            
+<article class="has-image">
+    <header class="article-header">
+        <div class="article-image">
+            <a href="/p/scala-data-collections-performance-sequence-types/">
+                <img src="/p/scala-data-collections-performance-sequence-types/images/wallpaper_hu567b4ea1dc9afa647d3ebd82ba5a79ad_1891369_800x0_resize_box_3.png"
+                        srcset="/p/scala-data-collections-performance-sequence-types/images/wallpaper_hu567b4ea1dc9afa647d3ebd82ba5a79ad_1891369_800x0_resize_box_3.png 800w, /p/scala-data-collections-performance-sequence-types/images/wallpaper_hu567b4ea1dc9afa647d3ebd82ba5a79ad_1891369_1600x0_resize_box_3.png 1600w"
+                        width="800" 
+                        height="208" 
+                        loading="lazy"
+                        alt="Featured image of post Scala Data Collections Performance: Maps and Sets" />
+                
+            </a>
+        </div>
+    
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            <a href="/categories/scala/" >
+                Scala
+            </a>
+        
+    </header>
+    
+
+    <h2 class="article-title">
+        <a href="/p/scala-data-collections-performance-sequence-types/">Scala Data Collections Performance: Maps and Sets</a>
+    </h2>
+
+    
+
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published">Jan 05, 2022</time>
+            </div>
+        
+
+        
+    </footer>
+    
+</div>
+</header>
+</article>
+        
+            
+<article class="has-image">
+    <header class="article-header">
+        <div class="article-image">
+            <a href="/p/scala-data-structures/">
+                <img src="/p/scala-data-structures/images/data_structure_hu9c2b162783d38601edd63b91b3ce1982_1098763_800x0_resize_q75_box.jpg"
+                        srcset="/p/scala-data-structures/images/data_structure_hu9c2b162783d38601edd63b91b3ce1982_1098763_800x0_resize_q75_box.jpg 800w, /p/scala-data-structures/images/data_structure_hu9c2b162783d38601edd63b91b3ce1982_1098763_1600x0_resize_q75_box.jpg 1600w"
+                        width="800" 
+                        height="222" 
+                        loading="lazy"
+                        alt="Featured image of post Scala Data Collections Performance: Sequence Types" />
+                
+            </a>
+        </div>
+    
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            <a href="/categories/scala/" >
+                Scala
+            </a>
+        
+    </header>
+    
+
+    <h2 class="article-title">
+        <a href="/p/scala-data-structures/">Scala Data Collections Performance: Sequence Types</a>
+    </h2>
+
+    
+
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published">Jan 03, 2022</time>
+            </div>
+        
+
+        
+    </footer>
+    
+</div>
+</header>
+</article>
+        
+            
+<article class="has-image">
+    <header class="article-header">
+        <div class="article-image">
+            <a href="/p/why-do-we-need-to-explore-datasetsimages/city.jpg/">
+                <img src="/p/why-do-we-need-to-explore-datasetsimages/city.jpg/images/city_huaeedfefac8d779582be48e5a5f76c33d_346306_800x0_resize_q75_box.jpg"
+                        srcset="/p/why-do-we-need-to-explore-datasetsimages/city.jpg/images/city_huaeedfefac8d779582be48e5a5f76c33d_346306_800x0_resize_q75_box.jpg 800w, /p/why-do-we-need-to-explore-datasetsimages/city.jpg/images/city_huaeedfefac8d779582be48e5a5f76c33d_346306_1600x0_resize_q75_box.jpg 1600w"
+                        width="800" 
+                        height="450" 
+                        loading="lazy"
+                        alt="Featured image of post Why Do We Need to Explore Datasets?" />
+                
+            </a>
+        </div>
+    
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            <a href="/categories/dataset/" >
+                Dataset
+            </a>
+        
+            <a href="/categories/eda/" >
+                EDA
+            </a>
+        
+    </header>
+    
+
+    <h2 class="article-title">
+        <a href="/p/why-do-we-need-to-explore-datasetsimages/city.jpg/">Why Do We Need to Explore Datasets?</a>
+    </h2>
+
+    
+
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published">Oct 12, 2021</time>
+            </div>
+        
+
+        
+    </footer>
+    
+</div>
+</header>
+</article>
+        
     </section>
-
-    <section class="section" aria-labelledby="work-title">
-      <h2 id="work-title">Research directions</h2>
-      <div class="section-content research-list">
-        <article class="topic-summary">
-          <img class="topic-mark" src="./assets/research/preferences.png" width="56" height="56" alt="" decoding="async">
-          <div>
-            <h3><a href="./research.html#preferences">Preferences &amp; mechanism design</a></h3>
-            <p>How can systems learn what people value and use that information in decisions?</p>
-          </div>
-        </article>
-        <article class="topic-summary">
-          <img class="topic-mark" src="./assets/research/feedback.png" width="56" height="56" alt="" decoding="async">
-          <div>
-            <h3><a href="./research.html#feedback">Feedback &amp; collective behavior</a></h3>
-            <p>How do predictions reshape opinions and behavior over time?</p>
-          </div>
-        </article>
-        <article class="topic-summary">
-          <img class="topic-mark" src="./assets/research/accountability.png" width="56" height="56" alt="" decoding="async">
-          <div>
-            <h3><a href="./research.html#accountability">Fairness &amp; accountability</a></h3>
-            <p>What evidence should we require from an algorithm used in a high-stakes decision?</p>
-          </div>
-        </article>
-      </div>
+<footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2021 - 
+        
+        2022 Random Walks in Datasets
     </section>
-
-    <section class="section" aria-labelledby="selected-title">
-      <h2 id="selected-title">Selected publications</h2>
-      <div class="section-content research-list featured-papers">
-        <article>
-          <p class="publication-venue">NeurIPS 2026</p>
-          <h3><a href="./publications.html#predictive-loops">Reaching a Consensus in Predictive Loops</a></h3>
-          <p>Jiduan Wu, Rediet Abebe, Celestine Mendler-Dünner</p>
-        </article>
-        <article>
-          <p class="publication-venue">SSRN working paper · 2026</p>
-          <h3><a href="./publications.html#million-clicks">A Description is Worth a Million Clicks</a></h3>
-          <p>André F. Cruz, Andreas Bjerre-Nielsen, Jon Kleinberg, Rediet Abebe</p>
-        </article>
-        <article>
-          <p class="publication-venue">ACM CHI 2026</p>
-          <h3><a href="./publications.html#audit-standards">Compliant But Unsatisfactory: The Gap Between Auditing Standards and Practices for Probabilistic Genotyping Software</a></h3>
-          <p>Angela Jin, Alexander Asemota, Dan E. Krane, Nathaniel D. Adams, Rediet Abebe</p>
-        </article>
-        <p><a class="text-link" href="./publications.html">Browse publications</a></p>
-      </div>
+    
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.2.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
     </section>
+</footer>
 
-    <section class="section" aria-labelledby="tuebingen-title">
-      <h2 id="tuebingen-title">Tübingen on the Neckar</h2>
-      <figure class="section-content city-view">
-        <img src="./assets/tuebingen-neckar-lithograph.webp" width="1233" height="803"
-          alt="Historic view of Tübingen and its castle from the banks of the Neckar."
-          loading="lazy" decoding="async">
-        <figcaption>Adam Gatternicht, <a href="https://commons.wikimedia.org/wiki/File:Adam_Gatternicht_-_T%C3%BCbingen,_Ansicht_vom_oberen_Neckar_aus.jpg"><cite>Tübingen, Ansicht vom oberen Neckar aus</cite></a>, c. 1855. University Library Tübingen · Public domain.</figcaption>
-      </figure>
+            </main>
+    
+    
+    <aside class="sidebar right-sidebar sticky">
+        
+            <form action="/search/" class="search-form widget" >
+        <p>
+            <label>Search</label>
+            <input name="keyword" required placeholder="Type something..." />
+        
+            <button title="Search">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+            </button>
+        </p>
+    </form>
+        
+            <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-infinity" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M9.828 9.172a4 4 0 1 0 0 5.656 a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828 a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Archives</h2>
+
+        
+        
+        
+        
+        
+        <div class="widget-archive--list">
+            <div class="archives-year">
+                    <a href="/archives/#2022">
+                        
+                            <span class="year">2022</span>
+                            <span class="count">2</span>
+                        
+                    </a> 
+                </div>
+            <div class="archives-year">
+                    <a href="/archives/#2021">
+                        
+                            <span class="year">2021</span>
+                            <span class="count">1</span>
+                        
+                    </a> 
+                </div>
+            
+        </div>
     </section>
-  </main>
+        
+            <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
 
-  <footer class="site-footer frame">
-    <span>AI &amp; Mechanisms (AIM)</span>
-    <nav aria-label="Lab information">
-      <a href="./news.html">News</a>
-      <a href="./contact.html">Contact</a>
-      <a href="./site-information.html">Site information</a>
-    </nav>
-  </footer>
-</body>
+
+
+    </div>
+    <h2 class="widget-title section-title">Tags</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/generativeart/" class="font_size_3">
+                GenerativeArt
+            </a>
+        
+            <a href="/tags/art/" class="font_size_2">
+                Art
+            </a>
+        
+            <a href="/tags/benchmark/" class="font_size_2">
+                Benchmark
+            </a>
+        
+            <a href="/tags/islamicpattern/" class="font_size_2">
+                IslamicPattern
+            </a>
+        
+            <a href="/tags/latex/" class="font_size_2">
+                Latex
+            </a>
+        
+            <a href="/tags/rmarkdown/" class="font_size_2">
+                RMarkdown
+            </a>
+        
+            <a href="/tags/theme/" class="font_size_2">
+                Theme
+            </a>
+        
+            <a href="/tags/dataset/" class="font_size_1">
+                Dataset
+            </a>
+        
+            <a href="/tags/eda/" class="font_size_1">
+                EDA
+            </a>
+        
+            <a href="/tags/rtl/" class="font_size_1">
+                RTL
+            </a>
+        
+    </div>
+</section>
+        
+    </aside>
+
+
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.5/dist/vibrant.min.js"integrity="sha256-5NovOZc4iwiAWTYIFiIM7DxKUXKWvpVEuMEPLzcm5/g="crossorigin="anonymous"
+                defer="false"
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
 </html>

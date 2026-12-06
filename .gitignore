@@ -1,0 +1,8 @@
+public/
+.Rproj.user/
+.Rproj
+.Rhistory
+.Rdata
+.httr-oauth
+.DS_Store
+.Rd2*
